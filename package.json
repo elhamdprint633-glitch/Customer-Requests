@@ -1,0 +1,101 @@
+{
+  "name": "alhamd-print-desktop",
+  "version": "10.1.0",
+  "description": "Offline print shop management and accounting",
+  "main": "app/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.cjs",
+    "dist": "node build/build-windows.cjs",
+    "dist:portable": "node build/portable-windows.cjs",
+    "css": "tailwindcss -i input.css -o app/assets/tailwind.css --minify",
+    "build": "node build/assemble.cjs",
+    "prepare": "npm run build",
+    "prestart": "npm run build",
+    "pretest": "npm run build",
+    "predist": "npm run build",
+    "predist:portable": "npm run build"
+  },
+  "keywords": [],
+  "author": "Alhamd Print",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@fontsource/almarai": "5.3.0",
+    "@fontsource/amiri": "5.3.0",
+    "@fontsource/cairo": "5.3.0",
+    "@fontsource/tajawal": "5.3.0",
+    "@fortawesome/fontawesome-free": "6.7.2",
+    "electron": "45.2.3",
+    "electron-builder": "26.18.0",
+    "pdfjs-dist": "6.5.438",
+    "resedit": "3.1.0",
+    "rollup": "4.68.9",
+    "tailwindcss": "3.4.19"
+  },
+  "build": {
+    "appId": "eg.alhamd.print.desktop",
+    "productName": "الحمد برنت",
+    "asar": true,
+    "files": [
+      "app/**/*",
+      "package.json"
+    ],
+    "afterPack": "build/after-pack.cjs",
+    "directories": {
+      "output": "dist-v10.1.0",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "executableName": "Alhamd Print"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "الحمد برنت",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "Alhamd-Print-Setup.exe",
+      "language": "1033",
+      "displayLanguageSelector": false,
+      "runAfterFinish": true,
+      "installerLanguages": [
+        "en_US"
+      ],
+      "license": "build/license.txt",
+      "differentialPackage": false
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": false
+    },
+    "electronLanguages": [
+      "ar",
+      "en-US"
+    ],
+    "artifactName": "Alhamd-Print-Setup.${ext}"
+  },
+  "overrides": {
+    "minimatch@>=7 <11.0.1": "11.0.1"
+  }
+}

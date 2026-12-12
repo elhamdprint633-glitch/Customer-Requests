@@ -1,0 +1,54 @@
+name: Build Windows Installer
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build & verify Windows NSIS installer
+        run: npm run dist
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Alhamd-Print-Windows-Installer
+          path: |
+            dist-v*/Alhamd-Print-Setup.exe
+            dist-v*/Alhamd-Print-Setup.exe.sha256
+          if-no-files-found: error
+
+      - name: Publish installer to GitHub Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          TAG="v${VERSION}"
+          EXE="dist-v${VERSION}/Alhamd-Print-Setup.exe"
+          SHA="${EXE}.sha256"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${EXE}" "${SHA}" --clobber
+          else
+            gh release create "${TAG}" "${EXE}" "${SHA}" \
+              --title "الحمد برنت" \
+              --notes "ملف التثبيت الرسمي لبرنامج الحمد برنت إصدار ${VERSION} لنظام ويندوز (x64 و ARM64) مع بصمة التحقق SHA-256."
+          fi

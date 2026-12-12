@@ -1,0 +1,47 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طلبات المطبعة</title><link rel="stylesheet" href="/portal.css"><script defer src="/customer.js"></script></head>
+<body class="storefront"><header><div class="head"><div class="brand"><img id="logo" src="/logo.png" alt="" width="58" height="58"><strong id="shop">الحمد برنت</strong></div><span>طلبات الطباعة</span></div></header>
+<main>
+<section id="order">
+ <nav id="catalogBreadcrumbs" class="catalog-crumbs" aria-label="مسار اختيار الخدمة" hidden></nav>
+ <div class="shop-intro"><h1 id="welcome">أهلًا بيك في الحمد برنت</h1></div>
+ <div class="layout"><div class="stack">
+ <section id="services" aria-labelledby="service-title">
+  <h2 id="service-title">اختار التصنيف</h2>
+  <div id="categories" class="categories tile-grid"></div>
+  <p id="catalogMessage" class="msg" role="status"></p>
+ </section>
+ <div id="browsePath" class="browse-path" hidden>
+  <button type="button" id="backToCategories" class="alt">كل التصنيفات</button>
+  <button type="button" id="backToSections" class="alt" hidden>اختار مقاس أو قسم تاني</button>
+ </div>
+ <section id="sectionPicker" aria-labelledby="sectionTitle" hidden>
+  <h2 id="sectionTitle"></h2>
+  <div id="sectionCards" class="tile-grid"></div>
+ </section>
+ <form id="itemForm" class="card" hidden>
+  <div class="item-heading"><div><h2 id="serviceName" tabindex="-1">مواصفات الطلب</h2><p id="chosenSection" hidden></p></div><img id="chosenImage" alt="" width="104" height="80" hidden></div>
+  <p id="selectionPath"></p>
+  <p class="pricing-hint">السعر الأساسي يشمل وجهًا واحدًا ولون طباعة واحدًا؛ الزيادات حسب اختياراتك تُضاف تلقائيًا إلى السعر.</p>
+  <div id="fields" class="grid"></div><div id="inkFields" class="grid"></div>
+  <p id="pricing" aria-live="polite"></p><div class="actions"><button id="addItem" disabled>إضافة إلى السلة</button><button type="button" id="cancelEdit" class="alt" hidden>إلغاء التعديل</button></div>
+ </form>
+ <form id="form" class="card" hidden><h2>بيانات التواصل والاستلام</h2>
+   <div class="grid">
+    <label>الاسم<input id="name" required maxlength="80" autocomplete="name"></label>
+    <label>رقم الموبايل (واتساب)<input id="phone" required type="tel" dir="ltr" maxlength="32" autocomplete="tel"></label>
+    <label>طريقة الاستلام<select id="mode"><option value="pickup">استلام من المطبعة</option><option value="delivery">توصيل (دليفري)</option></select></label>
+    <label>تاريخ الاستلام المقدر<input id="date" required type="date"><small id="day" aria-live="polite">المطبعة تؤكد الموعد بعد مراجعة الطلب.</small></label>
+   </div>
+   <label>العنوان <small>نحتاجه عند اختيار التوصيل عن طريق الدليفري.</small><textarea id="address" autocomplete="street-address" maxlength="350" rows="2"></textarea></label>
+   <label>ملاحظات الطلب <small>اختياري</small><textarea id="notes" rows="2" maxlength="500"></textarea></label>
+ </form>
+ </div>
+ <aside class="card price"><h2>سلة الطلب <span id="cartCount"></span></h2><div id="cartLines"></div><div id="cartTotal" aria-live="polite"></div><p id="msg" class="msg" role="alert"></p><button form="form" id="submit" disabled>تأكيد الطلب</button><p><small>بعد التسجيل تقدر تبعت التصميمات على واتساب برقم طلب واحد.</small></p></aside>
+ </div>
+</section>
+<section class="card receipt" id="receipt" hidden><div id="details" aria-live="polite"></div>
+<div class="actions"><a id="wa" class="btn" target="_blank" rel="noopener noreferrer" hidden>أرسل التصميم على واتساب</a><button id="accept" hidden>موافقة على عرض السعر</button><button class="alt" id="copy">نسخ رابط المتابعة</button><button class="alt" id="refresh">تحديث الحالة</button><button class="alt" id="repeat" hidden>إعادة الطلب</button><button class="alt" id="fresh">طلب جديد</button></div><p class="msg" id="note" role="status"></p>
+</section>
+</main></body></html>

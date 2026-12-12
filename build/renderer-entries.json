@@ -1,0 +1,4 @@
+{
+  "release-162.js": "renderer/features/workspace/index.mjs",
+  "release-160.js": "renderer/features/desktop-tools/index.mjs"
+}
