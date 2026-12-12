@@ -1,0 +1,12 @@
+(()=>{'use strict';const $=id=>document.getElementById(id),oldSave=window.handleSavePurchase;
+window.handleSavePurchase=function(e){const old=appState.purchases.find(p=>p.id===EDIT.purchase),line=DiscountUI408.read('purchaseLineDiscount408'),invoice=DiscountUI408.read('purchaseDiscount408');if(!old)return oldSave(e);e.preventDefault();if(appState.isLocked||!can('pur_edit')||((line.value||invoice.value)&&!can('inv_discount')))return permDeny();const before=JSON.stringify(appState);try{if(Number($('purchasePaid').value)!==Number(old.paid))throw Error('احتفظ بالمدفوع السابق؛ سجّل أي دفعة جديدة من الخزينة بتاريخها');const next=JSON.parse(before),record=next.purchases.find(p=>p.id===old.id),item=next.items.find(i=>i.id===record.itemId);const reversed=AccountingMath401.reversePurchase(item,record);item.qty=reversed.qty;item.avgCost166=reversed.average;next.purchases=next.purchases.filter(p=>p.id!==record.id);const p=PurchaseBatch400.plan(next,{supplierId:$('purchaseSupplierSelect').value,lines:[{itemId:$('purchaseItemSelect').value,qty:$('purchaseQty').value,unitPrice:$('purchaseUnitPrice').value,discountType:line.type,discountValue:line.value,notes:$('purchaseLineNotes409')?.value||''}],discountType:invoice.type,discountValue:invoice.value,paid:old.paid,date:old.date,method:$('purchasePaymentMethod147')?.value||old.paymentMethod||'نقدي'});if(p.total<old.paid)throw Error('الصافي أقل من المدفوع السابق');PurchaseBatch400.apply(next,{...p,treasury:[]});const replacement=next.purchases.at(-1);replacement.id=old.id;replacement.receiptBatch400=old.receiptBatch400||p.groupId;replacement.receiptLine400=old.receiptLine400||1;const methods=new Set();
+for(const entry of next.treasury){
+ if(entry.purchaseId!==old.id||entry.kind!=='purchase_payment'||!Number(entry.outAmount))continue;
+ if(entry.paymentMethod===replacement.paymentMethod)continue;
+ methods.add(entry.paymentMethod);
+ entry.paymentMethod=replacement.paymentMethod;
+}
+if(methods.size)replacement.paymentMethodHistory=[...(old.paymentMethodHistory||[]),{at:new Date().toISOString(),from:[...methods],to:replacement.paymentMethod,user:getCurrentUser()?.id}];
+else if(old.paymentMethodHistory)replacement.paymentMethodHistory=old.paymentMethodHistory;
+appState=next;saveState();closeModal('modalPurchase');showToast('تم تعديل الوارد وتكلفته دون تغيير تواريخ السداد السابقة','success');}catch(error){appState=JSON.parse(before);ledgerIndex=null;showToast(error.message,'danger');}};
+})();

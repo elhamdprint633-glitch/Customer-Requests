@@ -1,0 +1,48 @@
+.recent-heading,.recent-tabs,.recent-controls,.recent-controls form{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px
+}
+.recent-heading h3{margin-inline-end:5px}
+.recent-heading [data-activity-customize]{margin-inline-start:auto}
+.recent-tabs button{padding:5px 9px;border-radius:7px;color:#fff;background:#09628b;font-weight:700}
+.recent-tabs button[aria-pressed=true]{background:#183045;outline:1px solid #53a7d7}
+.recent-controls{align-items:flex-start}
+.recent-controls[hidden],.recent-controls form[hidden]{display:none}
+.recent-controls>label{align-self:center;white-space:nowrap}
+.recent-controls :is(select,input){border:1px solid #64748b66;border-radius:8px;padding:6px;max-width:100%}
+.recent-controls [data-activity-tools]{min-width:0;flex:1 1 650px}
+.recent-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px;margin:12px 0}
+.recent-options>div{display:flex;gap:6px;align-items:center;padding:4px;border-bottom:1px solid #64748b66}
+.recent-options label{flex:1 1 auto;display:flex;align-items:center;gap:6px}
+.recent-options button{padding:1px 5px;border:1px solid #64748b66;border-radius:5px}
+#statementMovementsTable>tbody>tr[data-no-total]>td{text-align:start}
+#androidSyncStatus:not([hidden]){position:fixed;z-index:68000;bottom:8px;inset-inline-start:10px;max-width:calc(100% - 20px);padding:5px 10px;background:#10394a;color:#e4fbff;border-radius:8px;font-size:11px;box-shadow:0 1px 5px #0006}
+body.mobile-native660 #latestActivity{padding:10px}
+body.mobile-native660 :is(#latestActivity,#stmtCard) .table-tools-bar162{overflow-x:auto!important;touch-action:pan-x pan-y}
+body.mobile-native660 :is(#latestActivity,#stmtCard) .table-tools-bar162>div{flex:0 0 auto!important;min-width:max-content!important;max-width:none!important}
+body.mobile-native660 :is(#latestActivity,#stmtCard) .table-tools-bar162 :is(button,select){flex:0 0 auto!important;min-width:max-content!important;width:max-content;max-width:none!important}
+body.mobile-native660 :is(#latestActivity,#stmtCard) table{--shared-table-min:620px}
+.statement-legend{margin:9px 0;color:var(--ws405-text,inherit);font-size:12px;line-height:1.8}
+#statementTableScroll{max-width:100%;overflow-x:auto!important}
+body #stmtCard #statementMovementsTable{width:max-content!important;min-width:100%!important;max-width:none!important;table-layout:auto!important}
+body #stmtCard #statementMovementsTable th[data-field]{min-width:82px!important;max-width:170px}
+body #stmtCard #statementMovementsTable th[data-field="desc"]{min-width:160px!important}
+.statement-status{display:inline-block;border-radius:6px;padding:2px 6px;font-weight:700;white-space:nowrap}
+.statement-status[data-state="due"]{background:#ffe4e6;color:#831843}
+.statement-status[data-state="partial"]{background:#fef3c7;color:#78350f}
+.statement-status[data-state="closed"]{background:#d1fae5;color:#064e3b}
+
+#toastContainer{position:fixed!important;z-index:2147483647!important;margin:0!important;border:0;background:transparent;color:inherit;height:auto;pointer-events:none!important}
+#toastContainer[popover]:not(:popover-open){display:none!important}
+#toastContainer::backdrop{background:transparent;pointer-events:none}
+#toastContainer>div{pointer-events:none!important}
+@media print{#toastContainer{display:none!important}}
+
+#paymentSummary149[hidden],#paymentSummary149:empty,#settlementInfo150:empty{display:none!important}
+[data-act-tip]::after,.act-icon-btn:hover::after{content:none!important;display:none!important}
+#actionHint{pointer-events:none;position:fixed;inset:auto;margin:0;padding:5px 10px;border:0;border-radius:6px;color:white;background:#182637;max-width:85vw;font-size:12px;z-index:2147483646}
+.statement-item-options{margin:5px 0;padding:6px}.statement-item-options label{display:inline-flex;align-items:center;gap:4px;margin:5px}
+.statement-item-scroll{width:100%;max-width:100%;contain:inline-size;overflow:auto;overscroll-behavior-inline:contain;margin-block:6px}
+body #stmtCard .statement-item-scroll .stmt-detail-table{max-width:none!important;table-layout:auto!important}
+.statement-item-scroll .stmt-detail-table :is(th,td){white-space:normal;overflow-wrap:anywhere}
+.statement-item-scroll .stmt-detail-table [data-col=desc]{min-width:10rem}
+.statement-item-scroll .stmt-detail-table [data-col=idx]{width:3rem}

@@ -1,0 +1,38 @@
+/* Keep header tracks within the main panel, including long dual-calendar dates. */
+body.workspace405>main{min-width:0!important;max-width:100%!important}
+body.workspace405 main>header{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;grid-template-columns:minmax(0,1fr) minmax(0,230px)!important}
+body.workspace405 main>header>#hdrClock#hdrClock{width:100%!important;min-width:0!important;max-width:230px!important;flex-wrap:wrap!important;margin:0!important;gap:3px 7px!important}
+body.workspace405 main>header>#hdrClock #hdrClockTime,body.workspace405 main>header>#hdrClock #hdrClockDate{min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center;line-height:1.6!important}
+body.workspace405 main>header>#hdrClock#hdrClock.clock-hidden409{display:none!important}
+body.workspace405 #topHeaderActions163#topHeaderActions163>*{max-width:100%;min-width:0}
+body.workspace405 #topHeaderActions163#topHeaderActions163{min-width:0!important}
+body.workspace405 #primaryAction405#primaryAction405{width:auto!important;min-width:115px!important;max-width:150px!important;flex:0 1 150px!important}
+@media(max-width:600px){body.workspace405 main>header{grid-template-columns:minmax(0,1fr)!important;padding:10px!important}body.workspace405 main>header>#hdrClock#hdrClock{grid-row:2;grid-column:1;justify-self:start}body.workspace405 #topHeaderActions163#topHeaderActions163{grid-row:3}}
+/* Numbers wrap instead of silently losing their leading digits. */
+body.workspace405 #view-dashboard #dashKpiGrid163#dashKpiGrid163:not(.hidden){display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:9px!important}
+body.workspace405 #view-dashboard #dashKpiGrid163>div:not(.hidden){padding:11px!important;min-height:112px!important;overflow:visible!important}
+body.workspace405 #dashKpiGrid163>div>div:first-child{display:grid!important;grid-template-columns:minmax(0,1fr) 24px!important;gap:6px!important}
+body.workspace405 #dashKpiGrid163>div>div:first-child>span{padding:5px!important;width:24px!important;height:27px!important;border-radius:8px!important;text-align:center}
+body.workspace405 #dashKpiGrid163>div>div:first-child>span i{font-size:12px!important;zoom:1!important}
+body.workspace405 #view-dashboard #dashKpiGrid163 h3{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important;line-height:1.65!important;direction:rtl}
+body.workspace405 #view-dashboard #dashKpiGrid163 h3:not(.priv-mask):not(.cost-mask){font-size:14px!important;letter-spacing:-.2px}
+body.workspace405 #view-dashboard #dashKpiGrid163 p,body.workspace405 #view-dashboard #dashKpiGrid163>div>div:last-child{font-size:10px!important;line-height:1.65!important;white-space:normal!important;overflow-wrap:anywhere}
+.status-menu409{position:fixed;inset:auto;margin:0;padding:6px;border:1px solid var(--ws405-line,#cbd5e1);border-radius:12px;background:var(--ws405-panel,#fff);color:var(--ws405-text,#172337);box-shadow:0 12px 40px #0003;max-width:calc(100vw - 24px);z-index:100100;direction:rtl}
+.status-menu409:not(:popover-open){display:none!important}.status-menu409:popover-open{display:grid;gap:4px}
+.status-menu409 button{display:block;width:100%;padding:10px 12px;border-radius:7px;font-size:12px;font-weight:700;text-align:right;background:transparent;color:inherit}
+.status-menu409 button:hover,.status-menu409 button:focus-visible,.status-menu409 button[aria-checked=true]{background:#0d948825;outline:2px solid transparent}
+#purchaseItemsListBody164 textarea,#extDraft407 textarea{min-width:110px;font-size:11px;background:var(--ws405-panel);color:var(--ws405-text)}
+@media print{.status-menu409{display:none!important}}
+
+body.workspace405 #view-dashboard #dashKpiGrid163>div:not(.hidden){padding:9px 7px!important;min-height:108px!important}
+body.workspace405 #dashKpiGrid163>div>div:first-child{grid-template-columns:minmax(0,1fr) 20px!important;gap:3px!important}
+body.workspace405 #dashKpiGrid163>div>div:first-child>div{display:contents}
+body.workspace405 #dashKpiGrid163>div>div:first-child h3{grid-column:1/-1;grid-row:2;min-width:0}
+body.workspace405 #dashKpiGrid163>div>div:first-child>span{width:20px!important;height:24px!important;padding:4px!important;grid-column:2;grid-row:1}
+body.workspace405 #view-dashboard #dashKpiGrid163 h3:not(.priv-mask):not(.cost-mask){font-size:12px!important}
+body.workspace405 #view-dashboard #dashKpiGrid163 p,body.workspace405 #view-dashboard #dashKpiGrid163>div>div:last-child{font-size:9px!important}
+@media(max-width:800px){body.workspace405 #view-dashboard #dashKpiGrid163#dashKpiGrid163:not(.hidden){grid-template-columns:repeat(7,minmax(112px,1fr))!important;overflow-x:auto;padding-bottom:7px}}
+
+.work-stage-trigger{display:inline-flex!important;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}
+.work-stage-trigger>i{font-size:9px}
+.status-menu409{overflow:auto;overscroll-behavior:contain;box-sizing:border-box}

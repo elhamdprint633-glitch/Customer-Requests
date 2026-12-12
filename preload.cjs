@@ -1,0 +1,22 @@
+'use strict';
+const {contextBridge,ipcRenderer}=require('electron');
+function call(name,...args){const r=ipcRenderer.sendSync(name,...args);if(!r?.ok)throw Error(r?.error||'فشل اتصال قاعدة البيانات');return r.value;}
+function backupCall(name,...args){return ipcRenderer.invoke(name,...args).catch(error=>{throw Error(String(error.message||error).replace(/^Error invoking remote method '[^']+': (?:Error: )?/,''));});}
+let revision=null;const lanListeners=new Set();
+ipcRenderer.on('lan-state-updated',(_event,payload)=>{if(Number.isInteger(payload?.revision))revision=payload.revision;for(const fn of lanListeners){try{fn(payload);}catch(e){console.error(e);}}});
+contextBridge.exposeInMainWorld('api',{
+ backupRetention:()=>call('backup-retention-get'),setBackupRetention:value=>call('backup-retention-set',value),
+ navigationState:(back,forward)=>ipcRenderer.send('navigation-state',back===true,forward===true),
+ nativeDesktop:true,pairScope650:scope=>call('pair-scope650',scope),audit650Page:options=>call('audit650-page',options),linkStatus610:()=>ipcRenderer.invoke('link-status610'),
+ copyPairing702:payload=>ipcRenderer.invoke('pairing-copy702',payload),tailscaleInfo413:()=>ipcRenderer.invoke('tailscale-info413'),tailscaleHelp413:target=>ipcRenderer.invoke('tailscale-help413',target),
+ directMobileInfo412:()=>ipcRenderer.invoke('direct-mobile-info412'),directMobileStart412:p=>ipcRenderer.invoke('direct-mobile-start412',p),directMobileStop412:()=>ipcRenderer.invoke('direct-mobile-stop412'),
+ backupZip402:passphrase=>backupCall('backup-export-zip402',passphrase),
+ invoiceDraft640Get:()=>call('invoice-draft640-get'),invoiceDraft640Save:data=>call('invoice-draft640-save',data),invoiceDraft640Clear:id=>call('invoice-draft640-clear',id),
+ load:()=>{const s=call('db-load');revision=Number(s.revision)||0;return s.state;},save:text=>{const s=call('db-save',text,revision);revision=Number(s.revision)||revision;return true;},hashPin:pin=>call('pin-hash',pin),verifyPin:async(userId,pin,adminOnly=false)=>{const r=await ipcRenderer.invoke('pin-verify-async',userId,pin,adminOnly);if(Number.isInteger(r?.revision))revision=r.revision;return r;},recoveryStatus:()=>call('recovery-status'),issueRecoveryKey:pin=>call('recovery-issue',pin),recoverAdminPin:(code,newPin)=>{const r=call('recovery-use',code,newPin);if(Number.isInteger(r?.revision))revision=r.revision;return r;},folder:()=>call('backup-folder'),
+ opsAddAttachments:id=>ipcRenderer.invoke('ops-attachments-add149',id),opsOpenAttachment:p=>ipcRenderer.invoke('ops-attachment-open149',p),opsPickInvoiceEvidence157:p=>ipcRenderer.invoke('ops-evidence-pick157',p),opsOpenInvoiceEvidence157:p=>ipcRenderer.invoke('ops-evidence-open157',p),opsPruneInvoiceEvidence157:p=>ipcRenderer.invoke('ops-evidence-prune157',p),opsFullBackup:()=>backupCall('ops-backup-full149'),opsPortableBackup:passphrase=>backupCall('ops-backup-portable166',passphrase),opsVerifyBackup:passphrase=>backupCall('ops-backup-verify149',passphrase),opsRestoreBackup:passphrase=>backupCall('ops-backup-restore149',passphrase),
+ onShortcut151:fn=>{const l=(_e,a)=>fn(a);ipcRenderer.on('shortcut151',l);return()=>ipcRenderer.removeListener('shortcut151',l);},shortcutContext151:c=>ipcRenderer.send('shortcut-context151',c),shortcutCapture150:r=>ipcRenderer.send('shortcut-context151',{recording:!!r}),saveImage:p=>ipcRenderer.invoke('save-image150',p),copyDocumentImage:p=>ipcRenderer.invoke('copy-document-image407',p),zoom150:action=>ipcRenderer.send('zoom150',action),
+ appInfo:()=>call('app-info'),
+ pick:()=>ipcRenderer.invoke('pick-backup'),backup:(filename,text)=>ipcRenderer.invoke('write-backup',filename,text),
+ snapshot:(text,reason)=>call('snapshot',text,reason),compact:()=>call('compact-db'),css:()=>call('print-css'),
+ resources:()=>call('resources-list'),resourceConfig:c=>call('resources-config',c),openResources:()=>call('resources-open'),backupHistory:()=>call('backup-history'),savePDF:payload=>ipcRenderer.invoke('save-pdf',payload),saveExcel:payload=>ipcRenderer.invoke('save-excel',payload),openWhatsApp:payload=>ipcRenderer.invoke('open-whatsapp',payload),copyImageDataUrl:dataUrl=>ipcRenderer.invoke('copy-image-data-url407',String(dataUrl||'')),lanInfo:()=>call('lan-status'),startLan:()=>ipcRenderer.invoke('lan-start'),stopLan:()=>ipcRenderer.invoke('lan-stop'),revokeLanDevices:()=>ipcRenderer.invoke('lan-revoke'),onLanStateUpdated:fn=>{if(typeof fn!=='function')return()=>{};lanListeners.add(fn);return()=>lanListeners.delete(fn);}
+});

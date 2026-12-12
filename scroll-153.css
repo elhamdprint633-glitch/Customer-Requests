@@ -1,0 +1,66 @@
+/* Scroll policy: the main app viewport owns page scrolling; tables own horizontal overflow only. */
+@media screen {
+  html, body { width:100%; height:100%; min-height:0 !important; max-height:100%; overflow:hidden !important; }
+  body { height:100dvh !important; min-height:0 !important; overscroll-behavior:none; }
+  body > aside#sidebar { max-height:100dvh !important; overflow-y:auto !important; overscroll-behavior:contain; scrollbar-gutter:stable; }
+  body > aside#sidebar[data-pin-mode="both"] { overflow-y:hidden !important; display:flex !important; flex-direction:column !important; }
+  body > aside#sidebar[data-pin-mode="both"] > #sidebarTopPart,
+  body > aside#sidebar[data-pin-mode="both"] > #sidebarBottomPart { flex:0 0 auto !important; }
+  body > aside#sidebar[data-pin-mode="both"] > #sidebarNavScroll { flex:1 1 0% !important; min-height:0 !important; overflow-y:auto !important; overflow-x:hidden !important; overscroll-behavior-y:contain; scrollbar-width:thin; }
+  body > aside#sidebar[data-pin-mode="top"] > #sidebarTopPart { position:sticky !important; top:0 !important; z-index:25 !important; flex:0 0 auto !important; background-color:var(--sb-bg-solid,#0f172a) !important; }
+  body > aside#sidebar[data-pin-mode="bottom"] > #sidebarBottomPart { position:sticky !important; bottom:0 !important; z-index:25 !important; flex:0 0 auto !important; background-color:var(--sb-bg-solid,#0f172a) !important; }
+  body > aside#sidebar:not([data-pin-mode="both"]) > #sidebarNavScroll { flex:1 0 auto !important; height:auto !important; max-height:none !important; overflow:visible !important; }
+  body > main#appMainScroll153 {
+    display:flex !important; flex:1 1 0 !important; flex-direction:column !important;
+    min-width:0 !important; min-height:0 !important; height:100dvh !important;
+    max-height:100dvh !important; overflow-y:scroll !important; overflow-x:hidden !important;
+    overscroll-behavior-y:contain; scrollbar-gutter:stable; -webkit-overflow-scrolling:touch;
+  }
+  body > main#appMainScroll153 > header { flex:0 0 auto !important; position:sticky; top:0; }
+  body > main#appMainScroll153 > .max-w-7xl { flex:0 0 auto !important; min-height:max-content !important; height:auto !important; }
+  /* Every table wrapper scrolls sideways only; vertical wheel events bubble to main. */
+  body main .tab-view .overflow-x-auto,
+  body main .tab-view [data-table-scroll],
+  body main .tab-view .table-scroll-wrap {
+    overflow-x:auto !important; overflow-y:clip !important;
+    max-height:none !important; height:auto !important; min-height:0 !important;
+    overscroll-behavior-x:contain; scrollbar-width:thin;
+  }
+  :is(.overflow-x-auto,.overflow-x-scroll,[data-table-scroll],.table-scroll-wrap,.table-scroll650,.statement-item-scroll,#cashierResults148,#saleLines,#workspace650Quick[data-wrap651=scroll]) {
+    scroll-behavior:auto!important;
+    scroll-snap-type:none!important;
+    overflow-anchor:none;
+    overscroll-behavior-x:contain;
+  }
+  :is(.overflow-x-auto,.overflow-x-scroll,[data-table-scroll],.table-scroll-wrap,.table-scroll650,.statement-item-scroll,#cashierResults148,#saleLines,#workspace650Quick[data-wrap651=scroll])::-webkit-scrollbar:horizontal {
+    height:10px;
+  }
+  /* Flatten every ordinary vertical scroller inside a tab. The main viewport is the only page/table vertical scroller. */
+  body > main#appMainScroll153 .tab-view .overflow-auto:not([data-native-wheel="1"]),
+  body > main#appMainScroll153 .tab-view .overflow-y-auto:not([data-native-wheel="1"]),
+  body > main#appMainScroll153 .tab-view .overflow-y-scroll:not([data-native-wheel="1"]),
+  body > main#appMainScroll153 .tab-view [style*="overflow-y:auto"]:not([data-native-wheel="1"]),
+  body > main#appMainScroll153 .tab-view [style*="overflow-y: auto"]:not([data-native-wheel="1"]) {
+    overflow-y:clip !important; max-height:none !important; height:auto !important;
+  }
+  /* The only vertical scroll area in the main application is #appMainScroll153.
+     Do not allow old inline styles or utility classes to create nested wheel traps. */
+  body > main#appMainScroll153 .tab-view [style*="overflow-y:auto"],
+  body > main#appMainScroll153 .tab-view [style*="overflow-y: auto"],
+  body > main#appMainScroll153 .tab-view [style*="overflow:auto"],
+  body > main#appMainScroll153 .tab-view [style*="overflow: auto"] {
+    overflow-y:clip !important; max-height:none !important; height:auto !important;
+  }
+  /* Explicit wheel-owned popovers only; ordinary tables and tab content bubble to main. */
+  body main [data-native-wheel="1"] { overflow:auto !important; overscroll-behavior:contain; }
+  body .studio-overlay150, body .app-dialog144, body .fixed.inset-0[role="dialog"],
+  body #operationsModal149, body #pdfOptionsModal, body #statementDocumentPreview,
+  body #purchaseRequestPreview147, body #purchaseRequestEditor147, body #reviewCenter { overscroll-behavior:contain; }
+  body .studio-card150, body .dialog-card144, body .app-dialog144 > section,
+  body #operationsModal149 > section, body #pdfOptionsModal > section,
+  body #reviewCenter > section { max-height:calc(100dvh - 24px); overflow:auto; overscroll-behavior:contain; }
+  @media (max-width:767px) {
+    body > main#appMainScroll153 { height:calc(100dvh - 68px) !important; max-height:calc(100dvh - 68px) !important; flex:1 1 0 !important; }
+  }
+}
+@media print { html,body { width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important; } body > main#appMainScroll153{height:auto!important;max-height:none!important;overflow:visible!important;} }
